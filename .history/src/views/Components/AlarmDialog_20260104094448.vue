@@ -1,0 +1,197 @@
+<template>
+  <!-- <el-dialog
+    v-model="visible"
+    title="新告警通知"
+    :close-on-click-modal="false"
+    :show-close="true"
+    :destroy-on-close="true"
+    width="461px"
+    class="alarmDialog"
+  > -->
+  <div class="alarmBox" v-if="visible">
+    <div class="alarmBox-con-top">
+      <span class="alarmBox-con-top-close" @click="visible = false"></span>
+    </div>
+    <div class="alarmBox-con-closeBtn">稍后处理</div>
+    <div class="alarmBox-con-title flex items-center justify-between">
+      <p>开工大楼项目</p>
+      <p class="color-f2">ID: 1221215645</p>
+    </div>
+    <div class="alarmBox-con-details">
+      <div><span class="color-f8">某某设备</span> <span class="color-danger">异常分闸</span></div>
+      <p><span class="label">位置：</span>{{ alarmInfo.location }}</p>
+      <p v-if="alarmInfo?.time">
+        <span class="label">时间：</span>
+        {{ formatTime(alarmInfo.time, 'yyyy-MM-dd HH:mm:ss') }}
+      </p>
+    </div>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { ref, defineProps, computed, watch } from 'vue'
+import { formatTime } from '@/utils' // 假设存在日期格式化工具
+// import audioSrc from '@/assets/video/alarm.mp3'
+import alarmBg from '@/assets/imgs/alarmBg.png'
+import alarmBtn from '@/assets/imgs/alarmBtn.png'
+import alarmTitle from '@/assets/imgs/alarmTitle.png'
+// 定义告警级别类型
+type AlarmLevel = 1 | 2 | 3
+
+// 定义告警信息接口
+interface AlarmInfo {
+  content: string
+  time: string | number
+  level: AlarmLevel
+  location?: string
+  description?: string
+  canProcess?: boolean
+  [key: string]: any // 允许其他扩展字段
+}
+
+// 内部状态
+const visible = ref(true)
+const alarmInfo = ref<AlarmInfo | null>(null)
+const audio = ref<HTMLAudioElement | null>(null)
+
+// 初始化音频
+const initAudio = () => {
+  audio.value = new Audio(require('@/assets/audio/alarm.mp3')) // 告警提示音
+  audio.value.volume = 0.7
+}
+
+// 显示告警
+const showAlarm = (info: AlarmInfo) => {
+  alarmInfo.value = info
+  visible.value = true
+  playAlarmSound() // 播放提示音
+}
+
+// 播放告警声音
+const playAlarmSound = () => {
+  if (!audio.value) initAudio()
+  audio.value?.play().catch((err) => {
+    console.warn('告警提示音播放失败:', err)
+  })
+}
+
+// // 获取级别文本
+// const getLevelText = (level: AlarmLevel) => {
+//   const levelMap = {
+//     1: '紧急',
+//     2: '重要',
+//     3: '一般'
+//   }
+//   return levelMap[level] || '未知'
+// }
+
+// 获取级别颜色
+const getLevelColor = computed(() => {
+  const colorMap = {
+    1: '#f56c6c', // 紧急-红色
+    2: '#e6a23c', // 重要-橙色
+    3: '#67c23a' // 一般-绿色
+  }
+  return colorMap[alarmInfo.value?.level as AlarmLevel] || '#409eff'
+})
+// 确认按钮处理
+const handleConfirm = () => {
+  visible.value = false
+  alarmInfo.value = null
+}
+
+// 处理按钮处理
+const handleProcess = () => {
+  if (alarmInfo.value && props.onProcess) {
+    props.onProcess(alarmInfo.value)
+  }
+  handleConfirm()
+}
+
+// 监听可见性变化
+watch(visible, (newVal) => {
+  if (!newVal) {
+    console.log('visible.value---newVal', visible.value, newVal)
+    // audio.value?.pause()
+    // audio.value?.currentTime = 0
+  }
+})
+
+// 暴露方法
+defineExpose({
+  showAlarm
+})
+</script>
+
+<style scoped lang="less">
+.alarmBox {
+  position: absolute;
+  width: 461px;
+  height: 335px;
+  background: url('@/assets/imgs/alarmBg.png') no-repeat center center;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  &-con {
+    position: relative;
+    padding: 0px;
+    width: 100%;
+    height: 100%;
+    &-top {
+      position: relative;
+      width: 100%;
+      height: 50px;
+      &-close {
+        position: absolute;
+        top: 20px;
+        right: 10px;
+        width: 20px;
+        height: 20px;
+        background: pink;
+        cursor: pointer;
+      }
+    }
+    &-closeBtn {
+      position: absolute;
+      width: 102px;
+      height: 30px;
+      background: url('@/assets/imgs/alarmBtn.png') no-repeat center center;
+      text-align: center;
+      bottom: 30px;
+      right: 50%;
+      transform: translateX(50%);
+      cursor: pointer;
+      line-height: 30px;
+    }
+    &-title {
+      height: 33px;
+      line-height: 33px;
+      font-size: 16px;
+      background: url('@/assets/imgs/alarmTitle.png') no-repeat center center;
+      padding: 0px 30px;
+      margin-top: 10px;
+    }
+    &-details {
+      position: relative;
+      height: auto;
+      padding: 10px 30px;
+    }
+  }
+}
+.alarm-details {
+  padding: 0 4px;
+}
+
+.label {
+  color: #606266;
+}
+.color-f2 {
+  color: #ffc2c2;
+}
+.color-f8 {
+  color: #ffac08;
+}
+.color-danger {
+  color: #f00;
+}
+</style>

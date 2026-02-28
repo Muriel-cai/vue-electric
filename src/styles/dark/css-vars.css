@@ -1,0 +1,103 @@
+html.dark {
+  /* 自定义深色背景颜色 */
+  --app-content-bg-color: var(--el-bg-color);
+  --conteng-bg-color: #1f2229;
+  --color-ddd: #ddd;
+  --el-bg-color: #000000 !important;
+  /*整体背景色*/
+  --left-menu-bg-color: #1f2229 !important;
+  /*侧边导航区域背景色*/
+  --left-menu-bg-light-color: #161a23 !important;
+  /*侧边导航展开后子级背景色*/
+  --left-menu-bg-active-color: rgba(15, 195, 209, 0.19) !important;
+  --el-top-header-bg-color: #1f2229;
+  --el-title-bg-color: #292d37;
+  --el-color-info: #919299;
+  --el-popover-bg-color: #303441 !important;
+  --el-color-primary-light-3: #2ec6d3;
+  --el-color-primary-dark-2: #2ec6d1;
+  --el-color-primary-light-5: #2ec6d3;
+  --el-fill-color-lighter: #191c22;
+  --el-bg-color-overlay: #191c22;
+  --el-border-color-light: #3f444f;
+  --el-dialog-bg-color: var(--conteng-bg-color);
+  --el-table-header-text-color: #fff;
+  /* color: var(--el-button-hover-text-color);
+    border-color: var(--el-button-hover-border-color);
+    background-color: var(--el-button-hover-bg-color);
+    outline: 0; */
+  --el-upload-picture-card-size: 88px !important;
+  --el-color-85: rgba(0, 0, 0, 0.85);
+}
+.el-table {
+  --el-table-header-text-color: #fff !important;
+}
+.el-table thead {
+  color: #fff;
+}
+.el-table thead th {
+  font-weight: 400 !important;
+  color: #fff;
+}
+.el-table tr {
+  color: #919299;
+}
+.el-table__inner-wrapper:before {
+  height: 0 !important;
+}
+.el-popover.el-popper {
+  background: #303441 !important;
+  border: none;
+}
+.el-popper.is-light .el-popper__arrow::before {
+  border: 1px solid #3f444f !important;
+  background: #191c22 !important;
+}
+.el-input {
+  --el-input-bg-color: #191c22 !important;
+  --el-input-border-color: #3f444f !important;
+}
+.el-select__wrapper {
+  background-color: #191c22 !important;
+}
+.el-textarea {
+  --el-input-bg-color: #191c22 !important;
+}
+.el-dialog {
+  background: var(--conteng-bg-color) !important;
+}
+.el-dialog .el-dialog__header {
+  position: relative;
+  border: none;
+  padding: 12px 20px;
+  height: auto;
+}
+.el-dialog .el-dialog__header::after {
+  position: absolute;
+  bottom: 0px;
+  left: 0px;
+  right: 0px;
+  height: 1px;
+  content: '';
+  background: #000;
+}
+.el-dialog .el-dialog__footer {
+  border-top: none;
+}
+.el-drawer {
+  background-color: #292d37 !important;
+}
+.el-drawer .el-drawer__header {
+  position: relative;
+  color: #fff;
+  padding: 17px;
+}
+.el-drawer .el-drawer__header:after {
+  position: absolute;
+  bottom: 0px;
+  left: -16px;
+  right: -16px;
+  height: 1px;
+  content: '';
+  background: #000;
+}

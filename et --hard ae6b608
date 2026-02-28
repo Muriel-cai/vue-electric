@@ -1,0 +1,70 @@
+[33mea6a8fe[m[33m ([m[1;36mHEAD -> [m[1;32mmaster[m[33m, [m[1;31morigin/master[m[33m)[m HEAD@{0}: commit (merge): feat: 提交代码，临时跳过 TS 检查
+[33mae6b608[m HEAD@{1}: reset: moving to HEAD
+[33mae6b608[m HEAD@{2}: commit: fix: bug 修改
+[33m7748f6d[m HEAD@{3}: commit: fix: 修改BUG
+[33mbd5347f[m HEAD@{4}: commit: fix: 文案修改
+[33m0e48d46[m HEAD@{5}: commit: feat： 电量统计
+[33m648c476[m HEAD@{6}: commit: fix: 样式调整
+[33m039fc54[m HEAD@{7}: commit: fix: 菜单页面样式调整
+[33m462aa94[m HEAD@{8}: commit: fix: 登录页样式调整
+[33me0d62db[m HEAD@{9}: commit: fix: 用户验证码输入错误的时候 更新验证码
+[33m2f5d0a4[m HEAD@{10}: commit: fix: 路由设置
+[33m5507522[m HEAD@{11}: commit: fix: 菜单字段修改
+[33m6820777[m HEAD@{12}: commit: feat: 路由改为后端接口获取
+[33mf547136[m HEAD@{13}: commit: fix: 删除顶部导航显示
+[33m1968686[m HEAD@{14}: commit: feat: 新增能耗监管和安全监控两大项
+[33m29ede19[m HEAD@{15}: commit: feat: 新增预警记录页面
+[33m821b4ab[m HEAD@{16}: commit: fix: 修改打包问题
+[33mdc9435a[m HEAD@{17}: commit: feat: 验证
+[33m9c31e40[m HEAD@{18}: commit: feat: 先撤销跳转
+[33m62bb8a7[m HEAD@{19}: commit: feat: 设备概况
+[33m64e40b4[m HEAD@{20}: commit: fix: 样式调整
+[33mb09db80[m HEAD@{21}: commit: feat: 新增icon 图标
+[33mfd308af[m HEAD@{22}: commit: fix: 修改时间问题
+[33m5785be5[m HEAD@{23}: commit: fix: 分闸合闸问题
+[33mc10c8a6[m HEAD@{24}: commit: fix: 样式调整
+[33m0141e46[m HEAD@{25}: commit: fix: 样式调整
+[33meeab6db[m HEAD@{26}: commit: fix: 修改样式
+[33mf6ab289[m HEAD@{27}: commit: fix: 单位
+[33mccde231[m HEAD@{28}: commit: fix： 单位调整
+[33mfb407fd[m HEAD@{29}: commit: feat: 添加提升
+[33m9d460ce[m HEAD@{30}: commit: 添加提示
+[33m4ea5899[m HEAD@{31}: commit: fix: 添加省市区地址
+[33mb159d5b[m HEAD@{32}: commit: fix: 样式调整
+[33m5b1674c[m HEAD@{33}: commit: fix: --
+[33mcffec5b[m HEAD@{34}: commit: fix: --
+[33ma618286[m HEAD@{35}: commit: fix: --
+[33m38f2d6f[m HEAD@{36}: commit: fix: 修改X 坐标值
+[33m7d61aa5[m HEAD@{37}: commit: fix: 修改分闸合闸参数字段
+[33me612900[m HEAD@{38}: commit: fix：--
+[33m1a393dd[m HEAD@{39}: commit: fix:
+[33m9643a3b[m HEAD@{40}: commit: fix: --
+[33mc031eaa[m HEAD@{41}: commit: fix: --
+[33mfb4c5e5[m HEAD@{42}: commit: fix: 分闸接口错误修改
+[33m974f87f[m HEAD@{43}: commit: fix: --修改默认头像
+[33m05aa986[m HEAD@{44}: commit: feat: 修改加载图标
+[33m5103a2f[m HEAD@{45}: commit: 添加单位
+[33m45ed1d6[m HEAD@{46}: commit: fix: 添加loading 效果
+[33m65220c4[m HEAD@{47}: commit: fix: --
+[33m4b30f6a[m HEAD@{48}: commit: fix: 高度计算
+[33mbb8c448[m HEAD@{49}: commit: fix: 修改名称
+[33mff59538[m HEAD@{50}: commit: fix: 修改文案
+[33m7a45f34[m HEAD@{51}: commit: fix: 添加提示
+[33m88b5a1b[m HEAD@{52}: commit: fix: 修改项目编辑名称
+[33m5634a08[m HEAD@{53}: commit: fix: 项目概况改名
+[33ma7260fd[m HEAD@{54}: commit: feat: 添加设备概况
+[33m91cf3c7[m HEAD@{55}: commit: fix: 修改线路问题 以及文案问题
+[33m90a94bc[m HEAD@{56}: commit: feat: 设备地址修改 以及增加设备具体信息
+[33m9ae6785[m HEAD@{57}: commit: feat: 删除多余功能
+[33m29ea34f[m HEAD@{58}: commit: fix: --
+[33mf2385bd[m HEAD@{59}: commit: fix: 插件引用错误调整
+[33ma741ef9[m HEAD@{60}: commit: fix: 去掉多余的console
+[33m47e49ff[m HEAD@{61}: commit: feat: 添加无数据状态
+[33m46abdb1[m HEAD@{62}: commit: feat: 添加无数据状态
+[33m7317f8d[m HEAD@{63}: commit: fix: --
+[33mc524e67[m HEAD@{64}: commit: fix: 去掉多余代码
+[33m3bfb747[m HEAD@{65}: commit: feat: 优化项目和设备页面
+[33m7206f4d[m HEAD@{66}: commit: fix: 登录问题
+[33m3adba94[m HEAD@{67}: commit: fix: ---
+[33m5c25ed1[m HEAD@{68}: commit: feat: 项目提交
+[33m9ee8f23[m HEAD@{69}: commit (initial): --

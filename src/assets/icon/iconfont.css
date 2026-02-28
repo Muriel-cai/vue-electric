@@ -1,0 +1,199 @@
+@font-face {
+  font-family: 'iconfont'; /* Project id 4339768 */
+  src:
+    url('@/assets/icon/iconfont.woff2?t=1767943832693') format('woff2'),
+    url('@/assets/icon/iconfont.woff?t=1767943832693') format('woff'),
+    url('@/assets/icon/iconfont.ttf?t=1767943832693') format('truetype');
+}
+
+.iconfont {
+  font-family: 'iconfont' !important;
+  font-size: 16px;
+  font-style: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.icon-duigou:before {
+  content: '\e632';
+}
+
+.icon-guanbi:before {
+  content: '\e68d';
+}
+
+.icon-jinruxitong-:before {
+  content: '\e66c';
+}
+
+.icon-yichu:before {
+  content: '\e638';
+}
+
+.icon-geren2:before {
+  content: '\e726';
+}
+
+.icon-mima:before {
+  content: '\e68e';
+}
+
+.icon-waring:before {
+  content: '\e743';
+}
+
+.icon-lock:before {
+  content: '\e62b';
+}
+
+.icon-suoding:before {
+  content: '\e635';
+}
+
+.icon-bulb:before {
+  content: '\e7c6';
+}
+
+.icon-jiahao:before {
+  content: '\e626';
+}
+
+.icon-touxiang:before {
+  content: '\e60f';
+}
+
+.icon-zuobian:before {
+  content: '\e751';
+}
+
+.icon-detail:before {
+  content: '\e793';
+}
+
+.icon-container:before {
+  content: '\e7b0';
+}
+
+.icon-database:before {
+  content: '\e7b1';
+}
+
+.icon-file:before {
+  content: '\e7bb';
+}
+
+.icon-file-text:before {
+  content: '\e7b9';
+}
+
+.icon-alert:before {
+  content: '\e7c5';
+}
+
+.icon-flag:before {
+  content: '\e7cb';
+}
+
+.icon-cluster:before {
+  content: '\e7d7';
+}
+
+.icon-phone:before {
+  content: '\e7e3';
+}
+
+.icon-appstore:before {
+  content: '\e792';
+}
+
+.icon-safetycertificate:before {
+  content: '\e7c0';
+}
+
+.icon-delete:before {
+  content: '\e7c3';
+}
+
+.icon-bell:before {
+  content: '\e7c4';
+}
+
+.icon-edit:before {
+  content: '\e7e1';
+}
+
+.icon-shaixuan:before {
+  content: '\e686';
+}
+
+.icon-a-12-01:before {
+  content: '\e715';
+}
+
+.icon-a-13-01:before {
+  content: '\e717';
+}
+
+.icon-a-15-01:before {
+  content: '\e718';
+}
+
+.icon-a-3-01:before {
+  content: '\e719';
+}
+
+.icon-a-11-01:before {
+  content: '\e71a';
+}
+
+.icon-a-6-01:before {
+  content: '\e71b';
+}
+
+.icon-a-17-01:before {
+  content: '\e71c';
+}
+
+.icon-a-4-01:before {
+  content: '\e71d';
+}
+
+.icon-a-1-011:before {
+  content: '\e71e';
+}
+
+.icon-a-2-01:before {
+  content: '\e71f';
+}
+
+.icon-a-9-01:before {
+  content: '\e720';
+}
+
+.icon-a-10-01:before {
+  content: '\e721';
+}
+
+.icon-a-8-01:before {
+  content: '\e722';
+}
+
+.icon-a-7-01:before {
+  content: '\e723';
+}
+
+.icon-a-5-01:before {
+  content: '\e724';
+}
+
+.icon-a-16-01:before {
+  content: '\e725';
+}
+
+.icon-setting:before {
+  content: '\e78e';
+}
+
+.icon-location:before {
+  content: '\e790';
+}

@@ -1,0 +1,89 @@
+<template>
+  <div class="">
+    <div class="relative pt-1px mb-12px bg-[var(--conteng-bg-color)]" style="border-radius: 2px">
+      <div class="p-1 flex align-center justify-between">
+        <div class="flex align-center">
+          <p class="mr-10px">线路电气拓扑图</p>
+          <p>
+            <el-select v-model="project_code" placeholder="请选择项目" style="width: 160px">
+              <el-option
+                v-for="item in projectOptions"
+                :key="item.code"
+                :label="item.name"
+                :value="item.code"
+                @change="getlist"
+              />
+            </el-select>
+          </p>
+        </div>
+        <p>
+          <el-button type="primary">拓扑配置</el-button>
+          <el-button type="primary" :icon="Refresh" />
+        </p>
+      </div>
+      <el-tree
+        style="max-width: 600px"
+        :props="props"
+        :load="loadNode"
+        lazy
+        show-checkbox
+        @check-change="handleCheckChange"
+      />
+    </div>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { ref, reactive, onMounted, nextTick, onUnmounted } from 'vue'
+import {
+  ElIcon,
+  ElTree,
+  ElInput,
+  ElSelect,
+  ElOption,
+  ElButton,
+  ElMessage,
+  ElPopconfirm
+} from 'element-plus'
+import { getDeviceTopologyApi, saveDeviceTopologyApi } from '@/api/spsDevices'
+import { getProjectListApi } from '@/api/project'
+import { Refresh } from '@element-plus/icons-vue'
+import { cloneDeep } from 'lodash-es'
+const loading = ref(false)
+const listTable = reactive([
+  {
+    id: 0,
+    name: '全部'
+  }
+])
+const project_code = ref('')
+const projectOptions = ref()
+onMounted(() => {
+  getProject()
+  getlist()
+  // totalCount.value = listTable.length
+})
+// 获取项目信息
+const getProject = () => {
+  getProjectListApi({}).then((res) => {
+    // console.log(res.data.data, 'res---getProject')
+    projectOptions.value = res.data.data
+  })
+}
+const getlist = async () => {
+  loading.value = true
+  let res = await getDeviceTopologyApi({ project_code: project_code.value })
+  if (res.code == 200) {
+    listTable.splice(1)
+      if (res.data.data && res.data.data.length) {
+        listTable.push(...res.data.data) // 展开数组追加，比forEach更高效
+      }
+  }
+  loading.value = false
+}
+
+onUnmounted(() => {})
+// 查看详情
+</script>
+
+<style scoped lang="less"></style>

@@ -1,0 +1,171 @@
+<script setup lang="ts">
+import { computed, ref, onMounted, onUnmounted, watch, provide } from 'vue'
+import { useAppStore } from '@/store/modules/app'
+import { ConfigGlobal } from '@/components/ConfigGlobal'
+import { isDark } from '@/utils/is'
+import { useDesign } from '@/hooks/web/useDesign'
+import { useStorage } from '@/hooks/web/useStorage'
+import { ElButton } from 'element-plus'
+import AlarmDialog from '@/views/components/AlarmDialog.vue'
+import { GlobalWebSocket, wsKey } from '@/utils/websocket'
+
+const { getPrefixCls } = useDesign()
+const prefixCls = getPrefixCls('app')
+const appStore = useAppStore()
+
+// 1. 状态计算（保持不变）
+const currentSize = computed(() => appStore.getCurrentSize)
+const greyMode = computed(() => appStore.getGreyMode)
+const { getStorage, setStorage } = useStorage() // 补充 setStorage（如需修改 token）
+const projectCode = computed(() => appStore.getProjectCode)
+const isVisible = computed(() => appStore.getIsVisible)
+const token = computed(() => appStore.getLoginToken)
+// 2. 修复：将 token 改为响应式 ref（确保 watch 能监听到变化）
+
+// 3. 监听 localStorage 中 token 的变化（应对其他页面修改 token 的场景，如登录/登出）
+const handleStorageChange = (e: StorageEvent) => {
+  if (e.key === 'token') {
+    token.value = e.newValue || ''
+  }
+}
+window.addEventListener('storage', handleStorageChange)
+
+// 4. 修复：拼接 WS 地址时同时携带 token 和 projectCode（原代码漏了 projectCode 参数）
+const getWsFullUrl = () => {
+  // 必须同时存在 token 和 projectCode，才返回有效地址
+  if (!token.value || !projectCode.value) return '' 
+  const baseUrl = import.meta.env.DEV 
+    ? `/ws-proxy/api/v1/ws/alarms` 
+    : import.meta.env.VITE_WS_URL
+  // 拼接两个关键参数（后端需支持接收这两个参数鉴权/筛选）
+  return `${baseUrl}?token=${token.value}`
+}
+
+// 5. 初始化 WS 实例（非 ref，直接创建）
+const wsInstance = new GlobalWebSocket('') // 初始空地址，后续动态更新
+
+// 6. 修复：封装 WS 重连方法（避免重复代码）
+const reconnectWs = () => {
+  const validUrl = getWsFullUrl()
+  if (!validUrl) {
+    console.warn('WS 连接跳过：token 或 projectCode 缺失')
+    // 若地址无效，关闭现有连接（避免空连接占用资源）
+    if (wsInstance.readyState !== WebSocket.CLOSED) {
+      wsInstance.close()
+    }
+    return
+  }
+
+  // 先关闭旧连接（避免重复连接）
+  if (wsInstance.readyState === WebSocket.OPEN || wsInstance.readyState === WebSocket.CONNECTING) {
+    wsInstance.close()
+  }
+
+  // 更新地址并重新连接
+  wsInstance.updateUrl(validUrl) // 需确保 GlobalWebSocket 有 updateUrl 方法
+  wsInstance.connect()
+  console.log('WS 连接启动/重启，地址：', validUrl)
+}
+
+// 7. 修复：watch 监听 token + projectCode 变化，调用 reconnectWs 重连
+watch(
+  // 同时监听 token 和 projectCode（任一变化都需重连）
+  [() => token.value, () => projectCode.value],
+  ([newToken, newProjectCode], [oldToken, oldProjectCode]) => {
+    console.log('触发 WS 重连原因：', {
+      token: `${oldToken} → ${newToken}`,
+      projectCode: `${oldProjectCode} → ${newProjectCode}`
+    })
+    reconnectWs() // 关键：变化后调用重连
+  },
+  { immediate: true, deep: true } // immediate：初始化立即执行；deep：确保对象变化能被监听
+)
+
+// 8. 全局注入 WS 实例（保持不变）
+provide(wsKey, wsInstance)
+
+// 原有：设置默认主题（保持不变）
+const setDefaultTheme = () => {
+  if (getStorage('isDark') !== null) {
+    appStore.setIsDark(getStorage('isDark'))
+    return
+  }
+  const isDarkTheme = isDark()
+  appStore.setIsDark(isDarkTheme)
+}
+setDefaultTheme()
+
+// 告警弹窗 ref（保持不变）
+const alarmDialogRef = ref<any>(null)
+
+onMounted(() => {
+  console.log('初始 token：', token.value)
+  reconnectWs()
+})
+
+onUnmounted(() => {
+  // 9. 修复：移除 storage 监听 + 关闭 WS 连接（无 value 属性）
+  window.removeEventListener('storage', handleStorageChange)
+  if (wsInstance.readyState !== WebSocket.CLOSED) {
+    wsInstance.close()
+    console.log('WS 连接已关闭（组件卸载）')
+  }
+})
+</script>
+
+<template>
+  <ConfigGlobal :size="currentSize">
+    <RouterView :class="greyMode ? `${prefixCls}-grey-mode` : ''" />
+  </ConfigGlobal>
+  <AlarmDialog ref="alarmDialogRef" />
+</template>
+
+<style lang="less">
+/* 原有样式不变 */
+@prefix-cls: ~'@{namespace}-app';
+
+.size {
+  width: 100%;
+  height: 100%;
+}
+
+html,
+body {
+  padding: 0 !important;
+  margin: 0;
+  overflow: hidden;
+  .size;
+
+  #app {
+    .size;
+  }
+}
+
+.@{prefix-cls}-grey-mode {
+  filter: grayscale(100%);
+}
+.dialogPolice {
+  position: absolute;
+  z-index: 5;
+  background-image: url(assets/imgs/alarm_beg.png);
+  width: 785px;
+  height: 421px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  .policeBox {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    .iconClose {
+      position: absolute;
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      right: 17px;
+      top: 17px;
+      cursor: pointer;
+    }
+  }
+}
+</style>

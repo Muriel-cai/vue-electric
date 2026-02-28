@@ -1,0 +1,115 @@
+<template>
+  <div class="">
+    <div class="relative pt-1px mb-12px bg-[var(--conteng-bg-color)]" style="border-radius: 2px">
+      <div class="p-1 flex align-center justify-between">
+        <div class="flex align-center">
+          <p class="mr-10px">线路电气拓扑图</p>
+          <p>
+            <el-select v-model="project_code" placeholder="请选择项目" style="width: 160px">
+              <el-option
+                v-for="item in projectOptions"
+                :key="item.code"
+                :label="item.name"
+                :value="item.code"
+                @change="getlist"
+              />
+            </el-select>
+          </p>
+        </div>
+        <p>
+          <el-button type="primary">拓扑配置</el-button>
+          <el-button type="primary" :icon="Refresh" />
+        </p>
+      </div>
+      <el-tree
+        style="max-width: 600px"
+        :data="listTable"
+        :props="props"
+        :load="loadNode"
+        default-expand-all
+        :filter-node-method="filterNode"
+      />
+    </div>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { ref, reactive, onMounted, nextTick, onUnmounted } from 'vue'
+import {
+  ElIcon,
+  ElTree,
+  ElInput,
+  ElSelect,
+  ElOption,
+  ElButton,
+  ElMessage,
+  ElPopconfirm
+} from 'element-plus'
+import { getDeviceTopologyApi, saveDeviceTopologyApi } from '@/api/spsDevices'
+import { getProjectListApi } from '@/api/project'
+import { Refresh } from '@element-plus/icons-vue'
+import { cloneDeep } from 'lodash-es'
+const loading = ref(false)
+const listTable = reactive([
+  {
+    id: 0,
+    name: '全部',
+    children: []
+  }
+])
+const props = {
+  children: 'children',
+  label: 'name',
+  value: 'id'
+}
+const project_code = ref('')
+const projectOptions = ref()
+onMounted(() => {
+  getProject()
+  // totalCount.value = listTable.length
+})
+// 获取项目信息
+const getProject = () => {
+  getProjectListApi({}).then((res) => {
+    // console.log(res.data.data, 'res---getProject')
+    projectOptions.value = res.data.data
+    if (res.data.data && res.data.data.length) {
+      project_code.value = res.data.data[0].code
+      getlist()
+    }
+  })
+}
+const getlist = async () => {
+  loading.value = true
+  let res = await getDeviceTopologyApi({ project_code: project_code.value })
+  if (res.code == 200) {
+    listTable[0].children = []
+    if (res.data && res.data.length) {
+      console.log(res.data, 'listTable')
+      // listTable.push(...res.data) // 展开数组追加，比forEach更高效
+      res.data.map((item) => {
+        item.id = item.device_id
+        item.name =
+          item.channel_name +
+          '(' +
+          item.box_code +
+          '-' +
+          item.channel_addr +
+          ') /' +
+          item.box_name +
+          '(' +
+          item.box_code +
+          ')'
+      })
+      listTable[0].children.push(...res.data)
+    }
+    console.log(listTable, 'listTable')
+  }
+  loading.value = false
+}
+
+onUnmounted(() => {})
+// 查看详情
+</script>
+
+<style scoped lang="less"></style>

@@ -1,0 +1,151 @@
+h1,
+h2,
+p {
+  margin: 0;
+  padding: 0;
+}
+.boxTitle {
+  position: relative;
+  padding-left: 15px;
+  margin: 0;
+  height: 36px;
+  background-color: var(--el-title-bg-color);
+  line-height: 36px;
+  padding-left: 24px;
+  border-radius: 2px 2px 0px 0px;
+  &::before {
+    position: absolute;
+    height: 100%;
+    width: 2px;
+    background: var(--el-title-bg-color);
+  }
+}
+.borderRadius2 {
+  border-radius: 2px;
+}
+.justify-space-around {
+  justify-content: space-around;
+}
+
+.grid {
+  display: grid;
+}
+/*自定义tab 样式*/
+.overview {
+  .textTab {
+    position: relative;
+    display: inline-block;
+    padding: 10px;
+    margin-left: 10px;
+    cursor: pointer;
+  }
+  .active {
+    position: relative;
+    color: var(--el-color-primary);
+    &::after {
+      position: absolute;
+      content: '';
+      width: 100%;
+      height: 2px;
+      background: var(--el-color-primary);
+      bottom: 0;
+      left: 0;
+    }
+  }
+}
+
+.topBox {
+  position: relative;
+  height: 80px;
+  &_main {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 30px;
+    z-index: 5;
+    :deep(.el-tabs) {
+      padding-left: 12px;
+    }
+    :deep(.el-tabs__nav-wrap::after) {
+      // border-bottom: none !important;
+      // margin: 0;
+      background-color: inherit !important;
+    }
+    :deep(.el-tabs__header) {
+      margin: 0;
+    }
+    .eqBox {
+      position: absolute;
+      width: 160px;
+      height: auto;
+      top: 38px;
+      right: 0;
+      border-radius: 2px;
+    }
+  }
+}
+.paginationBox {
+  position: fixed;
+  bottom: 0px;
+  right: var(--app-content-padding);
+}
+.eqList {
+  .eqItemBox {
+    .eqItem {
+      position: relative;
+      justify-content: flex-start;
+      background-color: var(--conteng-bg-color);
+      &_title {
+        padding: 10px 5px 10px 24px;
+        background: var(--el-title-bg-color);
+        height: 20px;
+        line-height: 20px;
+        border-radius: 2px 2px 0px 0px;
+      }
+      &_info {
+        padding: 12px 24px;
+        border-radius: 0px 0px 2px 2px;
+        p {
+          line-height: 20px;
+          padding: 0 4px;
+          &:last-child {
+            min-height: 40px;
+          }
+        }
+      }
+    }
+    &:hover {
+      .eqItem {
+        background-color: #1d363e;
+        &_title {
+          background-color: #25404a;
+        }
+      }
+    }
+  }
+}
+/**
+ * 可视化大屏 样式处理
+*/
+.VisualScreen {
+  .visual-font-12 {
+    font-size: clamp(0.83333333vw, 1.48148148vh, calc(var(--ScreenScale) * 12px));
+  }
+  .visual-font-14 {
+    font-size: clamp(0.83333333vw, 1.66666667vh, calc(var(--ScreenScale) * 14px));
+  }
+  .visual-font-16 {
+    font-size: clamp(1.04166667vw, 1.85185185vh, calc(var(--ScreenScale) * 16px));
+  }
+  .visual-font-20 {
+    font-size: clamp(1.25vw, 2.22222222vh, calc(var(--ScreenScale) * 20px));
+  }
+  .visual-font-22 {
+    font-size: clamp(1.11111111vw, 2.03703704vh, calc(var(--ScreenScale) * 22px));
+  }
+  .visual-font-24 {
+    font-size: clamp(1.25vw, 2.22222222vh, calc(var(--ScreenScale) * 24px));
+  }
+  .visual-font-28 {
+    font-size: clamp(1.25vw, 2.22222222vh, calc(var(--ScreenScale) * 28px));
+  }
+}

@@ -1,0 +1,13 @@
+/* 自定义字体声明 */
+@font-face {
+  font-family: 'PangMenZhengDaoBiao';
+  src: url('@/assets/fonts/PangMenZhengDaoBiao1.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'VisualTitleFont';
+  src: url('@/assets/fonts/PangMenZhengDaoBiao.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
